@@ -38,5 +38,385 @@
     "src": "/images/call-detail.webp",
     "width": 1440,
     "height": 900
+  },
+  "admin-overview": {
+    "src": "/images/admin-overview.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-definition-scanning": {
+    "src": "/images/admin-definition-scanning.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-audit-stream": {
+    "src": "/images/admin-audit-stream.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-provisioning": {
+    "src": "/images/admin-provisioning.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "sign-in": {
+    "src": "/images/sign-in.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "home": {
+    "src": "/images/home.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "my-gateway-connect": {
+    "src": "/images/my-gateway-connect.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "oauth-consent-scope": {
+    "src": "/images/oauth-consent-scope.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "api-key-create": {
+    "src": "/images/api-key-create.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "connected-apps": {
+    "src": "/images/connected-apps.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "connect-confirm-first": {
+    "src": "/images/connect-confirm-first.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "connect-allow-server": {
+    "src": "/images/connect-allow-server.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "connect-done": {
+    "src": "/images/connect-done.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "my-connections": {
+    "src": "/images/my-connections.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "sessions": {
+    "src": "/images/sessions.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "notifications-inbox": {
+    "src": "/images/notifications-inbox.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "notification-preferences": {
+    "src": "/images/notification-preferences.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "approvals-queue": {
+    "src": "/images/approvals-queue.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "approval-receipt": {
+    "src": "/images/approval-receipt.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "approvals-requester": {
+    "src": "/images/approvals-requester.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-approval-rules": {
+    "src": "/images/team-approval-rules.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-approval-rules": {
+    "src": "/images/admin-approval-rules.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "access-requests-discover": {
+    "src": "/images/access-requests-discover.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "access-requests-mine": {
+    "src": "/images/access-requests-mine.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "access-request-review": {
+    "src": "/images/access-request-review.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "gateway-access-requests": {
+    "src": "/images/gateway-access-requests.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "catalog-deprecated": {
+    "src": "/images/catalog-deprecated.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-deprecated": {
+    "src": "/images/server-deprecated.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-transfer-incoming": {
+    "src": "/images/server-transfer-incoming.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-governance": {
+    "src": "/images/admin-governance.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "catalog-search": {
+    "src": "/images/catalog-search.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "catalog-server": {
+    "src": "/images/catalog-server.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "add-server-detect": {
+    "src": "/images/add-server-detect.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-overview": {
+    "src": "/images/server-overview.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-protocol": {
+    "src": "/images/server-protocol.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-capabilities": {
+    "src": "/images/server-capabilities.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "capability-classes": {
+    "src": "/images/capability-classes.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "capability-scan-findings": {
+    "src": "/images/capability-scan-findings.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-sign-in-card": {
+    "src": "/images/server-sign-in-card.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-user-authorization": {
+    "src": "/images/server-user-authorization.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-health": {
+    "src": "/images/server-health.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-protection": {
+    "src": "/images/server-protection.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "server-endpoints": {
+    "src": "/images/server-endpoints.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "publish-request": {
+    "src": "/images/publish-request.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "gateway-overview": {
+    "src": "/images/gateway-overview.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "gateway-settings": {
+    "src": "/images/gateway-settings.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "service-account-overview": {
+    "src": "/images/service-account-overview.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "service-account-key-created": {
+    "src": "/images/service-account-key-created.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "service-connections": {
+    "src": "/images/service-connections.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-attention": {
+    "src": "/images/team-attention.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-usage": {
+    "src": "/images/team-usage.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-settings-members": {
+    "src": "/images/team-settings-members.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-notifications": {
+    "src": "/images/team-notifications.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "team-automation-tokens": {
+    "src": "/images/team-automation-tokens.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "gateway-access": {
+    "src": "/images/gateway-access.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-users": {
+    "src": "/images/admin-users.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-user-detail": {
+    "src": "/images/admin-user-detail.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-servers-review": {
+    "src": "/images/admin-servers-review.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-server-review-dialog": {
+    "src": "/images/admin-server-review-dialog.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-publishing": {
+    "src": "/images/admin-publishing.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-internal-networks": {
+    "src": "/images/admin-internal-networks.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-trusted-clients": {
+    "src": "/images/admin-trusted-clients.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-auth-providers": {
+    "src": "/images/admin-auth-providers.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-auth-provider-create": {
+    "src": "/images/admin-auth-provider-create.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-auth-provider-access": {
+    "src": "/images/admin-auth-provider-access.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-limits": {
+    "src": "/images/admin-limits.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-retention": {
+    "src": "/images/admin-retention.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-capture": {
+    "src": "/images/admin-capture.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-usage": {
+    "src": "/images/admin-usage.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-calls": {
+    "src": "/images/admin-calls.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-audit": {
+    "src": "/images/admin-audit.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-notifications": {
+    "src": "/images/admin-notifications.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-automation-tokens": {
+    "src": "/images/admin-automation-tokens.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-automation-token-created": {
+    "src": "/images/admin-automation-token-created.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "admin-provisioning-people": {
+    "src": "/images/admin-provisioning-people.webp",
+    "width": 1440,
+    "height": 900
+  },
+  "audit-stream-held-row": {
+    "src": "/images/audit-stream-held-row.webp",
+    "width": 1440,
+    "height": 900
   }
 }
