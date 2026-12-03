@@ -1,37 +1,522 @@
 {
   "my-gateways": {
+    "title": "My gateways",
+    "category": "workspace",
+    "featured": true,
     "alt": "My gateways in Open MCP Portal for Sam Ortiz: Company tools and Engineering tools (platform gateways) and Support (his team's gateway), why he has access (granted to his team, to his SSO group engineering, member of Support Tools), what each offers him, and Engineering tools marked \"Records what you send\", with Request gateway access and API keys at the top.",
     "caption": "Every gateway has one URL. Interactive clients sign in in the browser; scripts and clients that can't sign in use an API key."
   },
   "catalog": {
+    "title": "Company catalog",
+    "category": "teams",
+    "featured": true,
     "alt": "Catalog: the published MCP servers of Example Corp's teams, such as Code search from Data Platform and Mail and Status from Support Tools, each with its team, description, the approved capabilities it offers and its health, Code search marked \"Sign-in per person\", and a search box for a server, team or approved capability.",
     "caption": "The catalog lists only published servers, and only the capabilities whose current definition was approved."
   },
   "gateway-capabilities": {
+    "title": "Gateway capability picker",
+    "category": "teams",
+    "featured": true,
     "file": "gateway-capabilities-picker",
     "alt": "A team gateway's Choose capabilities picker: search, server and kind filters and \"8 of at most 200 selected\", a Curate button for each selected tool, the catalog server Code search (each tool needs a sign-in to it, none selected) and the team's own server Mail (3 of 3 selected, each needing Google), with who may use each.",
     "caption": "A gateway exposes only what was selected for it, named server__tool unless renamed for this gateway, so tools from different servers never clash."
   },
   "oauth-consent": {
+    "title": "OAuth client consent",
+    "category": "workspace",
+    "featured": true,
     "alt": "The consent page: pi wants to use the Support gateway as Sam, marked Unverified because it registered itself, with a warning naming where the answer goes, the gateway's name, owner and what it offers, what the app will be able to do, and the tool scope it asks for (Everything), which Sam may narrow to Read only or Custom.",
     "caption": "Consent is remembered per person, app and gateway, and a person can narrow the tool scope an app asks for. Apps your platform admins trust skip this page; people still sign in."
   },
   "connect-confirm": {
+    "title": "Connect account (scope upgrade)",
+    "category": "workspace",
+    "featured": true,
     "file": "connect-confirm-more-scopes",
     "alt": "Connect your Google account: the tool mail__create_draft needs more access than allowed before; the request (signed in as, the tool that asked, the gateway, the server and its team, the provider, the account connected now), each scope Google will ask for (gmail.readonly marked Already granted and gmail.compose New) and a note that the portal sends the token only to servers the person allows, with Cancel and Continue to Google.",
     "caption": "A tool that needs a person's own account answers with a one-time link to this page. The token stays in the portal; the AI client never sees it."
   },
   "approval-review": {
+    "title": "Sensitive call approval review",
+    "category": "governance",
+    "featured": true,
     "alt": "An approval request as Priya Shah sees it, scrolled past its receipt (requested, pending expiry, no decision yet) to the redacted preview of the call's arguments (a ticket about a printer on floor 3 that shows offline) and the Actions card with Approve exact call, Deny and Reload receipt.",
     "caption": "A rule can hold a sensitive call until someone approves that exact call. The approval is used once; the caller never approves their own."
   },
   "server-governance": {
+    "title": "Server governance & sensitivity",
+    "category": "governance",
+    "featured": true,
     "alt": "The Status server's Overview in Support Tools, at the Governance card: owner Priya Shah, on call #support-tools-oncall, sensitivity Internal, the next and last review dates and the lifecycle, Active, with the Company catalog card below (Published, Approval required).",
     "caption": "Every server can name who answers for it and how sensitive it is. A gateway whose sensitivity ceiling is lower doesn't serve it."
   },
   "call-detail": {
+    "title": "Recorded call contents (redacted)",
+    "category": "teams",
+    "featured": true,
     "file": "call-detail-payload",
     "alt": "A call's recorded contents: the arguments of a ticket search and its result, marked \"2 values redacted\", where the employee who escalated the ticket and the Authorization header a customer pasted both show as [REDACTED].",
     "caption": "Call metadata is always kept. Arguments and results only where a team turned recording on: redacted, and every view audited."
+  },
+  "admin-overview": {
+    "title": "Admin overview",
+    "category": "admin",
+    "featured": true,
+    "alt": "Admin › Overview, as Morgan Lee: the Needs attention list (8) grouped by severity: Critical (Status failing its health checks since yesterday), Warnings (2 servers waiting for review, the oldest for 4 days; a notification destination failing; a capability change on Status held back) and For your information (a personal API key, a publisher token and a service account key expiring within 14 days; 6 calls refused by a rate limit), most with a button that opens where it is dealt with.",
+    "caption": "Platform admins land on an overview of what needs attention: failing servers, held capability changes, pending reviews, expiring keys and failing webhooks."
+  },
+  "admin-definition-scanning": {
+    "title": "Definition scanning rules",
+    "category": "admin",
+    "featured": true,
+    "alt": "Admin › Definition scanning, as Morgan Lee: the description \"Local heuristics for stored capability definitions. Shadow mode only; nothing is blocked, redacted or rewritten.\", the link What scanning will not catch, the Scanning mode section with Definition scanning mode set to Shadow, and the Rule catalog (Read only · Ruleset v1) listing rules such as secret.private_key_pem and secret.bearer with their group and severity. The admin sidebar shows the Settings group with Definition scanning selected, and Audit stream under Operations.",
+    "caption": "Local lexical heuristics scan stored tool, prompt and resource definitions for suspicious instructions and surface findings to reviewers in Shadow mode."
+  },
+  "admin-audit-stream": {
+    "title": "Audit stream & signed checkpoints",
+    "category": "admin",
+    "featured": true,
+    "alt": "Admin › Audit stream, as Morgan Lee. Stream status shows a running sealer in epoch 1, the earliest and latest sequence numbers, the latest checkpoint, the active key and fingerprint, and the enabled sinks gate with its minimum reader version.",
+    "caption": "Stream hash-chained audit records with Ed25519 checkpoints to HMAC-signed webhook sinks and pull consumers, with per-sink lag and delivery health."
+  },
+  "admin-provisioning": {
+    "title": "SCIM 2.0 directory provisioning",
+    "category": "admin",
+    "featured": true,
+    "alt": "Admin › Provisioning, as Morgan Lee: the Directory bound to https://login.example.com, Enabled, the SCIM base URL https://mcp.example.com/scim/v2, enrollment of new people Optional, the note on how people are linked, and the start of Provisioning tokens.",
+    "caption": "Bind your identity provider to provision users and groups over SCIM 2.0 and map directory groups directly to team roles."
+  },
+  "sign-in": {
+    "title": "Sign-in page",
+    "category": "workspace",
+    "alt": "The sign-in page of Example Corp MCP Portal, signed out: the product mark, the instance name and the tagline \"MCP servers and tools for Example Corp teams\", a Sign in card with \"Use your Example Corp account to continue.\" and the button \"Sign in with single sign-on\", and a \"Help signing in\" link.",
+    "caption": "Branded single sign-on backed by your company's OpenID Connect identity provider."
+  },
+  "home": {
+    "title": "Workspace home",
+    "category": "workspace",
+    "alt": "Home for Priya Shah: \"Welcome, Priya\" and Your teams, Data Platform (Member) and Support Tools (Owner), each with Overview and Team settings links. The sidebar shows the Workspace section (Home, Approvals, Access requests, Catalog, My gateways) and the Support Tools pages from Overview to Team settings.",
+    "caption": "A signed-in person's landing view showing their teams, roles and workspace navigation."
+  },
+  "my-gateway-connect": {
+    "title": "Connect your AI client",
+    "category": "workspace",
+    "alt": "The Support gateway under My gateways, as Priya Shah: \"Member of Support Tools\", 8 capabilities and Open in your team, then the Connect card with the endpoint URL https://mcp.example.com/mcp/support, the name in your client, \"Use an API key instead\" off, and the Claude Code tab (beside VS Code, Cursor and curl) showing \"claude mcp add --transport http support https://mcp.example.com/mcp/support\"; Accounts it needs starts below.",
+    "caption": "Ready-to-paste connection snippets for Claude Code, VS Code, Cursor and curl, with OAuth or API key modes."
+  },
+  "oauth-consent-scope": {
+    "title": "Narrowing tool scope on consent",
+    "category": "workspace",
+    "alt": "The same consent page scrolled to the end: what the app will be able to do, the Requested tool scope (Everything; \"You may narrow the requested classes, never add to them\"), the Tool scope choice Everything, Read only or Custom, the account Sam is signed in as, and Deny and Allow.",
+    "caption": "People can narrow an OAuth client's requested tool scope to Read only or a custom selection right on the consent screen."
+  },
+  "api-key-create": {
+    "title": "Create personal API key",
+    "category": "workspace",
+    "alt": "The Create API key dialog, as Sam Ortiz: name \"Claude Code on my laptop\", expires after 90 days, Limit to gateways with Support chosen, and Tool scope with Everything selected (Read only and Custom are the others), with Cancel and Create key.",
+    "caption": "Personal keys can be limited to chosen gateways and narrowed to a tool scope with an expiry of up to a year."
+  },
+  "connected-apps": {
+    "title": "Connected OAuth apps",
+    "category": "workspace",
+    "alt": "Account › Connected apps for Sam Ortiz: pi on Company tools (Unverified, \"It registered itself and says it's from pi.dev\") and Claude Code on Support (claude.ai), each with tool scope Everything, connected last month, last used seconds ago, and when its sign-in expires.",
+    "caption": "People see every OAuth MCP client they signed in to, its verification status, tool scope and sign-in expiry, and can disconnect any app."
+  },
+  "connect-confirm-first": {
+    "title": "Connect external account",
+    "category": "workspace",
+    "file": "connect-confirm",
+    "alt": "The connect page \"Connect your Google account\", as Sam Ortiz: signed in as sam.ortiz@example.com, asked by mail__search_messages, gateway Support, server Mail (Support Tools), provider Google, no account connected yet, the scope gmail.readonly marked New, a note that the portal sends the token only to servers the person allows (starting with Mail) and only while they stay at their current address, with Cancel and Continue to Google.",
+    "caption": "When a tool first needs a person's external account, a one-time link names the tool, gateway, server and exact scopes before redirecting."
+  },
+  "connect-allow-server": {
+    "title": "Allow server on existing connection",
+    "category": "workspace",
+    "alt": "The connect page asking Sam Ortiz to allow a server: \"Allow Shared mailbox (Support Tools) to use your Google account\", because shared-mailbox__search_messages is served by a server he hasn't allowed yet; the request (gateway Shared mailbox, Google, connected now as sam.ortiz@example.com), gmail.readonly marked Already granted, \"Nothing is sent to Google\", and Cancel and Allow Shared mailbox.",
+    "caption": "When a person already connected an account with matching scopes, they only confirm allowing the new server to use it."
+  },
+  "connect-done": {
+    "title": "Account connected",
+    "category": "workspace",
+    "alt": "The connect result page, as Sam Ortiz: \"Connected to Google\", \"Go back to your AI client and run the tool again. You can close this page.\" and \"See or disconnect it in Account › My connections\".",
+    "caption": "Confirmation after completing delegated account authorization, prompting the person to retry the call in their AI client."
+  },
+  "my-connections": {
+    "title": "My connected accounts",
+    "category": "workspace",
+    "alt": "Account › My connections for Sam Ortiz: the MCP server Code search (team data-platform, scopes code:read, repo:read and user:read, allowed for that server only) and Google (account sam.ortiz@example.com, scopes gmail.readonly and gmail.compose, allowed for Mail (Support Tools), \"All granted scopes\" sent), both Active, with Connect account at the top and the Keys for servers card starting below.",
+    "caption": "View active OAuth MCP server sign-ins and delegated provider accounts, manage which servers may use them, or disconnect."
+  },
+  "sessions": {
+    "title": "Browser sessions",
+    "category": "workspace",
+    "alt": "Account › Sessions for Sam Ortiz: Sign out everywhere, and three browser sessions, Edge on macOS, Safari on iOS and Chrome on macOS (\"This session\"), each with its address, when it signed in, its last activity and its expiry.",
+    "caption": "List active browser sessions across devices and sign out one session or everywhere at once."
+  },
+  "notifications-inbox": {
+    "title": "Notifications inbox",
+    "category": "workspace",
+    "alt": "The Inbox of Sam Ortiz, admin of Support Tools: five notifications newest first, three unread (a blue dot; the bell shows 3): \"Runbooks\" was approved, Status is still unhealthy (failing for 26 hours) and \"Runbooks\" was rejected, each review with Morgan Lee's note, and two read: \"Shared mailbox\" was approved and Capabilities changed on \"Status\"; with Unread only, Mark all read (3) and Notification settings.",
+    "caption": "In-portal inbox showing unread alerts for unhealthy servers, changed capabilities, review decisions and approvals."
+  },
+  "notification-preferences": {
+    "title": "Notification preferences",
+    "category": "workspace",
+    "alt": "Account › Notifications for Sam Ortiz, admin of Support Tools: \"Email goes to sam.ortiz@example.com\", and the events with who each is sent to and an In the portal and an Email switch, all on: a server is failing, recovered, capabilities changed, a review was decided, a connected account needs signing in again, a server's sign-in lapsed and a key or token expires soon; more events follow below.",
+    "caption": "Per-event switches let each person choose in-portal and email delivery for the events their role can receive."
+  },
+  "approvals-queue": {
+    "title": "Approvals queue",
+    "category": "governance",
+    "alt": "Approvals for Priya Shah, owner of Support Tools, on the Actionable tab: one pending request for status__create_ticket, class write, with when it expires and the requester shown as a user ID.",
+    "caption": "Actionable approval requests waiting on a reviewer before a sensitive tool call can run."
+  },
+  "approval-receipt": {
+    "title": "Approval call receipt",
+    "category": "governance",
+    "alt": "An approval's page as Priya Shah sees it: status__create_ticket and the Call receipt card with status pending, the requester (a user ID), tool, actual class write, gateway, server and its origin https://status.corp.example.com, rule revision, argument digest and capability fingerprint.",
+    "caption": "Cryptographically bound call receipt showing the exact caller, gateway, tool definition fingerprint and expiry."
+  },
+  "approvals-requester": {
+    "title": "My approval requests",
+    "category": "governance",
+    "alt": "Approvals for Sam Ortiz on the Requested tab: his four requests for status__create_ticket, newest first: pending, \"cancelled · Stale\", \"denied · Stale\" and \"Authorization spent · Stale\", each with class write and when it expires.",
+    "caption": "Callers track their pending, approved, spent and denied tool-call approval requests in one tab."
+  },
+  "team-approval-rules": {
+    "title": "Team approval rules",
+    "category": "governance",
+    "alt": "Team › Approval rules for Support Tools, as owner Priya Shah: how rules are ordered, Reload rules, and the rule \"Ticket creation needs a lead\": enabled on a server, class write, pending 240 minutes and approved 15 minutes, two approvers (shown as user IDs), with Edit and Delete.",
+    "caption": "Teams define ordered rules holding write or destructive calls on their servers or gateways for a lead's approval."
+  },
+  "admin-approval-rules": {
+    "title": "Platform approval rules",
+    "category": "governance",
+    "alt": "Admin › Approval rules, as Morgan Lee: the platform rule \"Destructive tools on Company tools\" (class destructive, pending 60 minutes, approved 10, decided by the SSO group platform-admins) with Edit and Delete, and below it Support Tools' team-owned rule \"Ticket creation needs a lead\", managed on the team's page.",
+    "caption": "Platform admins enforce company-wide approval rules across platform gateways with named approvers or SSO groups."
+  },
+  "access-requests-discover": {
+    "title": "Request gateway access",
+    "category": "governance",
+    "alt": "Gateway access requests for Quinn Foster, member of Support Tools, on the Request access tab: the platform gateway Engineering tools (\"Code search and service status for engineers. Call contents are recorded.\"), which accepts requests, with Request access.",
+    "caption": "Browse platform gateways that accept access requests and submit a request with a business reason."
+  },
+  "access-requests-mine": {
+    "title": "My access requests",
+    "category": "governance",
+    "alt": "Gateway access requests for Quinn Foster, My requests tab: his pending request for Engineering tools, with when he asked.",
+    "caption": "Track submitted gateway access requests, their status and grant lifetimes."
+  },
+  "access-request-review": {
+    "title": "Steward access request review",
+    "category": "governance",
+    "alt": "A gateway access request as its steward Riley Chen sees it, scrolled to Quinn Foster's private reason (\"I handle the escalations queue on weekends…\") and the Actions card: a note that this decides gateway access, the optional Grant lifetime (days) and Decision note, and \"Approve gateway access\", \"Deny access\" and \"Reload request\".",
+    "caption": "Named stewards and platform admins review the requester's reason and approve temporary or permanent grants."
+  },
+  "gateway-access-requests": {
+    "title": "Gateway access request settings",
+    "category": "governance",
+    "alt": "Admin › Gateways › Engineering tools › Requests, as Morgan Lee: the warning about what opting in exposes, \"Allow people to discover this gateway and request access\" checked, the gateway steward's user ID, Save request settings and Open access request queues.",
+    "caption": "Configure whether a platform gateway accepts requests, assign stewards and review active and pending requests."
+  },
+  "catalog-deprecated": {
+    "title": "Deprecated server in catalog",
+    "category": "governance",
+    "alt": "The catalog page of Shared mailbox, as Sam Ortiz: Healthy and Confidential, from Support Tools, with the banner \"Shared mailbox is deprecated\": still served until 11/22/2026, use Mail instead; its three tools below, each needing Google.",
+    "caption": "Deprecated servers show a clear warning naming the replacement server and sunset date."
+  },
+  "server-deprecated": {
+    "title": "Server deprecation banner",
+    "category": "governance",
+    "alt": "Shared mailbox › Overview in Support Tools, as Priya Shah: Published, with the banner \"Shared mailbox is deprecated\": it is still served, stops being served on 11/22/2026, use Mail instead; then the counts and the Connection card (Protocol 2026-07-28 (modern), Healthy).",
+    "caption": "Lifecycle banner on a deprecated server's overview tracking its replacement and automatic sunset."
+  },
+  "server-transfer-incoming": {
+    "title": "Server ownership transfers",
+    "category": "governance",
+    "alt": "IT Operations › MCP servers, as owner Riley Chen: the Server transfers card with Wiki search offered by Data Platform (asked by Jordan Kim, with his note), Accept Wiki search and Decline, above the team's own server On-call, Waiting for review.",
+    "caption": "Teams can offer a server to another team, whose owner reviews and accepts the transfer."
+  },
+  "admin-governance": {
+    "title": "Server review intervals",
+    "category": "governance",
+    "alt": "Admin › Publishing, as Morgan Lee, with Server reviews: how often published servers are reviewed again per sensitivity (public 0, meaning never; internal 365; confidential 180; restricted 90 days) and \"Send overdue servers back to review\" off.",
+    "caption": "Platform admins configure periodic re-review intervals by sensitivity label: internal, confidential and restricted."
+  },
+  "catalog-search": {
+    "title": "Catalog capability search",
+    "category": "teams",
+    "alt": "The Catalog filtered by \"ticket\", as Sam Ortiz: one match, Status from Support Tools, Healthy, offering 2 tools, a resource, a resource template and a prompt.",
+    "caption": "Search the catalog by server name, team, or any approved tool, resource or prompt name and description."
+  },
+  "catalog-server": {
+    "title": "Catalog server detail",
+    "category": "teams",
+    "alt": "The catalog page of the Status server, as Jordan Kim: Healthy, labelled Internal, from Support Tools since Sep 29, 2026, with 3 tools, a resource, a resource template and a prompt, the untrusted-text note, and its approved tools check_outage (\"Class: read\", \"Says read-only\"), create_ticket (\"Class: write\", \"Says destructive\") and search_tickets (\"Class: read\"), each with its definition folded.",
+    "caption": "Any signed-in person inspects a published server's health, sensitivity label and approved capability definitions."
+  },
+  "add-server-detect": {
+    "title": "Detect server OAuth sign-in",
+    "category": "teams",
+    "alt": "Add MCP server in Data Platform, as Jordan Kim, after Detect sign-in against SourceHub's hosted MCP server: \"OAuth: each person signs in\", the authorization server on another host, S256 supported, the scopes it supports, automatic registration and the 3 requests made, with \"Sign-in with OAuth, per person\" and \"Automatic: register a client\" selected.",
+    "caption": "Detect sign-in probes an MCP server's protected-resource metadata and pre-fills dynamic OAuth registration."
+  },
+  "server-overview": {
+    "title": "MCP server overview",
+    "category": "teams",
+    "alt": "Support Tools › MCP servers › Status › Overview, as owner Priya Shah: Published, the counts (3 tools, 1 resource, 1 resource template, 1 prompt) and the Connection card with Test connection and Refresh capabilities: URL https://status.corp.example.com/mcp, Streamable HTTP, the Upstream row \"Protocol 2026-07-28 (modern), negotiated 2 minutes ago\", authentication None, 30 s timeout, Enabled, Healthy and when it was last checked.",
+    "caption": "Connection status, discovered capability counts, negotiated MCP protocol era and quick actions for a team's server."
+  },
+  "server-protocol": {
+    "title": "Negotiated MCP protocol",
+    "category": "teams",
+    "alt": "The Status server's Overview in Support Tools, as Priya Shah: Published with \"1 change waiting\" and the warning that a capability changed since it was approved, the counts, and the Connection card with the Upstream row \"Protocol 2026-07-28 (modern), negotiated 27 seconds ago\" above authentication, timeout, Enabled and Healthy.",
+    "caption": "Shows whether a server negotiated MCP 2026-07-28 (modern) or legacy initialize, and when it was checked."
+  },
+  "server-capabilities": {
+    "title": "Server capabilities & changes",
+    "category": "teams",
+    "alt": "Status › Capabilities, as Priya Shah. Status is published with one change waiting. The warning says the catalog excludes changed capabilities until a platform admin approves them. The page shows the untrusted-text notice and Definition scan findings in Shadow mode.",
+    "caption": "Fingerprinted definitions flag changed tools and hold them out of the catalog until a platform admin approves them."
+  },
+  "capability-classes": {
+    "title": "Owner-set tool classes",
+    "category": "teams",
+    "alt": "Status › Capabilities, as Priya Shah, at the tools: check_outage with \"Class: read\" (suggested read, marked Changed), create_ticket with \"Class: write\", \"Suggested: destructive\" and \"Class differs from suggestion\", and search_tickets with \"Class: read\", each with a Classify… button.",
+    "caption": "Team owners classify each tool as read, write or destructive; server annotations are shown only as hints."
+  },
+  "capability-scan-findings": {
+    "title": "Capability definition scan findings",
+    "category": "teams",
+    "alt": "Status › Capabilities, as Priya Shah, scrolled to Definition scan findings: the note \"Shadow mode only: findings inform review; nothing is blocked, redacted or rewritten.\" with the link What scanning will not catch, the Rescan definitions button, and one entry per capability with \"Ruleset v1\" and its scan time. check_outage and search_tickets say \"Heuristics found nothing in this definition (ruleset v1). This does not mean the definition is safe.\"; create_ticket lists two findings, poison.precondition and poison.external_url, each with Group: poison, Severity: info, Count: 1 and Location /description.",
+    "caption": "Flagged findings on tool descriptions appear right on the Capabilities tab for team owners and reviewers."
+  },
+  "server-sign-in-card": {
+    "title": "OAuth-protected MCP server",
+    "category": "teams",
+    "alt": "The Overview of the OAuth-protected Code search server, as Jordan Kim, at the Sign-in card: sign-in with OAuth per person at https://sourcehub.example (\"Another host\"), automatic dynamic client registration, the scopes, \"Resource indicator: Sent\", the identity token not sent, \"Capabilities read as Jordan Kim\", 4 people signed in, and Re-authorize as me. The Governance card below starts with owner Jordan Kim and sensitivity Confidential.",
+    "caption": "Per-person OAuth status for an external MCP server, showing setup sign-in, active users and resource indicator settings."
+  },
+  "server-user-authorization": {
+    "title": "Delegated user authorization",
+    "category": "teams",
+    "alt": "The Settings tab of the Mail server, as Sam Ortiz (editor of Support Tools), at User authorization: \"Requires a connection\" on, provider Google and the scope https://www.googleapis.com/auth/gmail.readonly; Record call contents (off) below.",
+    "caption": "Require an auth provider and default or per-tool scopes so calls carry each caller's own refreshed token."
+  },
+  "server-health": {
+    "title": "Server health history",
+    "category": "teams",
+    "alt": "The Health tab of the Code search server, as Jordan Kim: Upstream health \"Reachable — requires sign-in\", and six checks of the primary endpoint with latency and trigger: four scheduled ones \"Reachable — requires sign-in\" and two manual ones Healthy.",
+    "caption": "Scheduled and manual health checks with latency, trigger and classified error status."
+  },
+  "server-protection": {
+    "title": "Upstream protection limits",
+    "category": "teams",
+    "alt": "Status › Settings › Upstream protection, as Priya Shah: at most 600 forwarded attempts per minute and 20 concurrent forwarded operations (fail-fast, per server and replica); the Authentication section follows.",
+    "caption": "Per-server rate quota shared across replicas and per-replica concurrency cap to protect internal backends."
+  },
+  "server-endpoints": {
+    "title": "Additional failover endpoints",
+    "category": "teams",
+    "alt": "On-call › Settings › Additional endpoints, as Riley Chen (owner of IT Operations): the note that a fallback is not another approval, and Additional endpoint 1, https://oncall-dr.corp.example.com/mcp, enabled, with Add endpoint; Upstream protection (inherited, unlimited) below.",
+    "caption": "Configure up to two standby endpoints in priority order for automatic read failover."
+  },
+  "publish-request": {
+    "title": "Request catalog publication",
+    "category": "teams",
+    "alt": "The Request publishing Status dialog, as Priya Shah. The end of the definition findings and What the server receives appear above a filled Note for the reviewer. The server receives the portal's signed identity token. Cancel and Request review appear at the bottom.",
+    "caption": "Publishing dialog showing definition scan findings, what the server receives and a note for the platform reviewer."
+  },
+  "gateway-overview": {
+    "title": "Team gateway overview",
+    "category": "teams",
+    "alt": "A team gateway's Overview tab, Support, as Priya Shah: 8 capabilities, 0 unavailable now, status Enabled, and the Endpoint card with https://mcp.example.com/mcp/support, Team gateway, team Support Tools, slug support, rate limit 1,500 per minute, call contents \"Not recorded (metadata only)\" and when it was created.",
+    "caption": "Endpoint URL, active capability count, availability status, rate limit and payload recording state."
+  },
+  "gateway-settings": {
+    "title": "Gateway limits & sensitivity ceiling",
+    "category": "teams",
+    "alt": "The Support gateway's Settings tab, as Priya Shah: Rate limit with \"This gateway's own limit\" at 1,500 per minute (the platform default 2,000, at most 5,000) and \"Applies now: 1,500 per minute\", Sensitivity ceiling set to \"Restricted (no ceiling)\", Record call contents off, and the Danger zone heading.",
+    "caption": "Override gateway rate limits within platform ceilings, set a sensitivity ceiling and toggle opt-in payload capture."
+  },
+  "service-account-overview": {
+    "title": "Team service account",
+    "category": "teams",
+    "alt": "The service account ci-release-bot in Support Tools, as Priya Shah: Member, 1 of 2 active, used yesterday; the Role card (Member, who is responsible, created by Priya Shah); and the Access card with the gateways its keys reach: Company tools (granted to Support Tools, 2 capabilities, 4 more need credentials) and Support (4 capabilities, 3 more need credentials).",
+    "caption": "Dedicated non-human identities for agents and CI pipelines with team roles, key limits and gateway visibility."
+  },
+  "service-account-key-created": {
+    "title": "Service account key rotation",
+    "category": "teams",
+    "alt": "The \"Key created\" dialog for ci-release-bot, as Priya Shah: \"Copy this key now\", the secret shown once (a fake value omp_sa_0000…), \"Starts with omp_sa_00000001\" and \"Next: finish the rotation\", over the Keys tab listing the new key and the older one.",
+    "caption": "Show-once service account keys support up to two active keys for zero-downtime rotation."
+  },
+  "service-connections": {
+    "title": "Shared service connections",
+    "category": "teams",
+    "alt": "Support Tools › Service accounts › Connections, as owner Priya Shah: the shared Google connection \"Service desk mailbox\" (shared account sam.ortiz@example.com, active, its granted scopes, 0 allowed service accounts and 0 allowed servers) with Manage access, Reconnect and Revoke, and the form to connect another shared account.",
+    "caption": "Connect a shared external account for a team's service accounts and allow it per server without sharing personal tokens."
+  },
+  "team-attention": {
+    "title": "Team attention card",
+    "category": "teams",
+    "alt": "The Support Tools overview, as owner Priya Shah: the Needs attention card (3) grouped by severity: Status failing its health checks since yesterday (Critical), a capability change on Status held back from the catalog (Warning) and a publisher token expiring within 14 days (For your information), each with a button that opens it; the Members, Owners and Admins and editors counts below.",
+    "caption": "Highlights failing servers, held capability changes and expiring publisher tokens that need the team's attention."
+  },
+  "team-usage": {
+    "title": "Team usage dashboard",
+    "category": "teams",
+    "alt": "Team › Usage for Support Tools, as Priya Shah, over the last 7 days grouped by gateway: 353 calls (98 not OK), a 27.8% error rate, p50 63 ms and p95 614 ms, bytes sent and received, calls per day by outcome (OK, tool error, denied, needed a connection, rate limited, with a rate-limited spike) and latency.",
+    "caption": "Calls, error outcomes and latency breakdowns across a team's gateways and servers."
+  },
+  "team-settings-members": {
+    "title": "Team members & invites",
+    "category": "teams",
+    "alt": "Team settings › Members for Support Tools, as owner Priya Shah: Priya Shah (owner, \"The only owner\"), Alex Rivera (admin), Sam Ortiz (editor), Quinn Foster and Riley Chen (members), Add member, and Open invites with new.hire@example.com (member, expires in 4 weeks).",
+    "caption": "Manage team owners, admins, editors, members and pending email invitations."
+  },
+  "team-notifications": {
+    "title": "Team webhook destinations",
+    "category": "teams",
+    "alt": "Team settings › Notifications for Support Tools, as owner Priya Shah: two webhook destinations, Service desk automation (JSON, signed, 5 events) Healthy and delivered seconds ago, and Support alerts (#support-alerts) (Slack, 4 events) Failing, \"3 in a row: The destination had an error (5xx)\"; each URL is cut after its host, with an on/off switch, an actions menu and Add destination.",
+    "caption": "Send team operational events to signed JSON receivers or Slack-compatible webhooks with live health badges."
+  },
+  "team-automation-tokens": {
+    "title": "Team publisher tokens",
+    "category": "teams",
+    "alt": "Team settings › Automation tokens for Support Tools, as owner Priya Shah: publisher tokens with name, prefix (fake values omppub_00000001 and …02), kind Team publisher, scope servers:write, created, expiry, last used and status: github-actions Active, expiring in 10 days, and release-2026q3 Expired 5 days ago, never used; Create token and the note that a token can publish but not approve or delete.",
+    "caption": "Scoped CI tokens for registering, refreshing and requesting publication of a team's MCP servers."
+  },
+  "gateway-access": {
+    "title": "Platform gateway access grants",
+    "category": "admin",
+    "alt": "The Access tab of the platform gateway Company tools, as platform admin Morgan Lee: grants to the team Support Tools, the person Jordan Kim (jordan.kim@example.com) and the SSO group engineering, each with tool scope Everything, added last month by Morgan Lee and permanent, with Add grant.",
+    "caption": "Grant platform gateways to teams, individual people or SSO groups, permanently or with an expiry and tool scope."
+  },
+  "admin-users": {
+    "title": "Platform users",
+    "category": "admin",
+    "alt": "Admin › Users, as platform admin Morgan Lee: search, Platform role and Status filters, and Example Corp's people with their platform role (Morgan Lee Platform admin, Taylor Brooks Platform auditor, the rest none), status (Casey Moore Suspended), number of teams and last sign-in.",
+    "caption": "Search users, filter by platform role or status, inspect sign-in activity and suspend or restore accounts."
+  },
+  "admin-user-detail": {
+    "title": "User detail & sessions",
+    "category": "admin",
+    "alt": "Sam Ortiz's admin page, as Morgan Lee: Active, Profile and access with the platform role None, email, first and last sign-in, Teams (Support Tools, Editor), and the Sessions card with Revoke all sessions.",
+    "caption": "Inspect a person's team memberships, connected apps, external connections and active sessions."
+  },
+  "admin-servers-review": {
+    "title": "Catalog review queue",
+    "category": "admin",
+    "alt": "Admin › MCP servers, as Morgan Lee: \"2 servers waiting for review\" with Show them, the catalog, changes, team, auth provider and authentication filters, and every team's servers with team, host, health, catalog state and what they offer: Code search, Mail and Status Published (Status with \"1 change waiting\"), On-call Waiting for review.",
+    "caption": "Platform admins see servers waiting for review and published servers with changed capabilities held back."
+  },
+  "admin-server-review-dialog": {
+    "title": "Approve server dialog",
+    "category": "admin",
+    "alt": "The Approve Wiki search for the catalog dialog, as Morgan Lee. Definition scan findings are shown in Shadow mode with the ruleset and scan status for each tool. Cancel and Approve and publish appear at the bottom.",
+    "caption": "Reviewers inspect definition scan findings, server capabilities and team notes before approving into the catalog."
+  },
+  "admin-publishing": {
+    "title": "Publishing policy",
+    "category": "admin",
+    "alt": "Admin › Publishing, as Morgan Lee: the Default policy set to Approval required, with Self-publish as the other choice, and Server reviews with the days between reviews per sensitivity (public 0, internal 0, confidential 180, restricted 90) and \"Send overdue servers back to review\" off.",
+    "caption": "Set the platform default to Approval required or Self-publish, with per-team overrides."
+  },
+  "admin-internal-networks": {
+    "title": "Internal networks allowlist",
+    "category": "admin",
+    "alt": "Admin › Internal networks, as Morgan Lee: allowed networks and hosts (10.20.0.0/16, https only, and *.corp.example.com with plain http Allowed, each with a note), the read-only *.svc.cluster.local from deployment config, and Check a URL with https://wiki.corp.example.com/mcp, \"Allowed: the host matches *.corp.example.com.\"",
+    "caption": "Allow internal CIDRs or hostnames for private MCP servers alongside read-only deployment entries and a live URL checker."
+  },
+  "admin-trusted-clients": {
+    "title": "Trusted MCP clients",
+    "category": "admin",
+    "alt": "Admin › Trusted clients, viewed as platform auditor Taylor Brooks (Read-only): which clients can be trusted, Claude, Claude Code and VS Code with their metadata document URLs and the hosts that vouch for them, and Client registration with open registration allowed.",
+    "caption": "Manage trusted OAuth clients that skip repetitive consent prompts and control open dynamic client registration."
+  },
+  "admin-auth-providers": {
+    "title": "Delegated auth providers",
+    "category": "admin",
+    "alt": "Admin › Auth providers, as Morgan Lee: GitHub (GitHub preset, Enabled, \"Open to every team\", no servers, 0 connections) and Google (Google preset, Enabled, Restricted, required by 1 server, 1 connection), with Add auth provider.",
+    "caption": "Configure OAuth providers for GitHub, Google, Microsoft Entra ID, Atlassian, Slack, GitLab or custom services."
+  },
+  "admin-auth-provider-create": {
+    "title": "Add auth provider",
+    "category": "admin",
+    "alt": "The Add auth provider page, as Morgan Lee, at Start from: the presets GitHub (selected), Google, Microsoft Entra ID, Atlassian, Slack and GitLab, each with its quirks.",
+    "caption": "Start from built-in presets or configure a custom OAuth provider with per-provider access controls."
+  },
+  "admin-auth-provider-access": {
+    "title": "Auth provider access controls",
+    "category": "admin",
+    "alt": "Admin › Auth providers › Google › Access, as Morgan Lee: 2 servers and 1 connection; Access set to Restricted, so only servers of listed teams or listed servers may require it; Teams: Support Tools; no single servers listed.",
+    "caption": "Restrict an auth provider to specific teams so sensitive integrations are only available where approved."
+  },
+  "admin-limits": {
+    "title": "Platform rate limits",
+    "category": "admin",
+    "alt": "Admin › Limits, as Morgan Lee: requests per minute with defaults and ceilings for per person (600), per API key or connected app (300), per service account (1,200, no ceiling), per gateway (2,000, ceiling 5,000; built-in default unlimited) and per upstream server (unlimited, no ceiling).",
+    "caption": "Configure defaults and ceilings per person, credential, service account, gateway and upstream server."
+  },
+  "admin-retention": {
+    "title": "Retention & audit floor",
+    "category": "admin",
+    "alt": "Admin › Retention, as Morgan Lee. The periods are 90 days for call records, 14 for recorded contents, and 400 each for the audit log and usage totals. The last run deleted 6 call records and 34 recorded contents.",
+    "caption": "Configure call-record, payload-capture and audit-log retention periods backed by an operator-enforced audit floor."
+  },
+  "admin-capture": {
+    "title": "Payload capture & redaction",
+    "category": "admin",
+    "alt": "Admin › Payload capture, as Morgan Lee: Your patterns with EMP-[0-9]{6} (\"Employee numbers (HR system)\"), and Test redaction with a sample and the result as recorded, \"3 values redacted\" (a bearer token, the pattern and a sensitive member name).",
+    "caption": "Add custom regex redaction patterns alongside built-in secret rules and test redaction on sample payloads."
+  },
+  "admin-usage": {
+    "title": "Platform usage dashboard",
+    "category": "admin",
+    "alt": "Admin › Usage, as Morgan Lee, with the last 30 days grouped by team. The dashboard shows 1,149 calls, an 11.7% error rate, latency percentiles, bytes sent and received, and charts for calls and latency.",
+    "caption": "Company-wide MCP call volume, outcomes and latency trends across teams, gateways and caller kinds."
+  },
+  "admin-calls": {
+    "title": "Platform call log",
+    "category": "admin",
+    "alt": "Admin › Calls, viewed as platform auditor Taylor Brooks (Read-only): the filters, and recent calls with who (\"via Claude Code\", or an API key by name), the tool called, gateway, server, outcome (\"Account: Code search\" where a person's own sign-in was used), a Recorded mark and time.",
+    "caption": "Filterable call history across the entire portal with caller, client, outcome, latency and recorded-content indicators."
+  },
+  "admin-audit": {
+    "title": "Platform audit log",
+    "category": "admin",
+    "alt": "Admin › Audit log, viewed as platform auditor Taylor Brooks: Hide sign-ins on, Export CSV, and recent changes such as mcp_server.refresh, mcp_call.payload_view, service_account_key.create, oauth.client_register, team.member_remove, a suspended user, a gateway's new rate limit and retention.purge.",
+    "caption": "Append-only audit trail covering servers, reviews, gateways, grants, keys, SCIM, approvals and audit sinks."
+  },
+  "admin-notifications": {
+    "title": "Admin notifications & webhooks",
+    "category": "admin",
+    "alt": "Admin › Notifications, as Morgan Lee. The configured email relay appears with Send test email and delivery totals. The Delivery card shows the queue and last dispatch. The Platform webhooks list includes IT alerts and Ops event relay.",
+    "caption": "Monitor SMTP email health and manage platform-wide signed JSON and Slack webhook destinations."
+  },
+  "admin-automation-tokens": {
+    "title": "Platform automation tokens",
+    "category": "admin",
+    "alt": "Admin › Automation tokens, as Morgan Lee: the platform-admin tokens with name, prefix (fake values ompadm_00000001 to …03), kind, scope, created, expiry, last used and status: provisioning (platform:write, made by Riley Chen) Blocked because its creator is no longer a platform admin, inventory-sync Revoked, and monitoring Active. Create token, the note that tokens work on the management API only, never on an MCP gateway, and the Team publisher tokens note.",
+    "caption": "Manage platform:read and platform:write tokens for the omp CLI, GitHub Action and off-host audit collectors."
+  },
+  "admin-automation-token-created": {
+    "title": "Automation token created",
+    "category": "admin",
+    "alt": "The \"Token created\" dialog after creating a platform token, as Morgan Lee: \"Copy this token now\", the token as a fake value ompadm_0000… with Copy, \"Starts with ompadm_00000001\", and Using it in CI, a curl example that reads the token from $OMP_TOKEN, over the token table.",
+    "caption": "Show-once token creation dialog with clear rotation guidance; secrets are never displayed again."
+  },
+  "admin-provisioning-people": {
+    "title": "SCIM provisioned accounts",
+    "category": "admin",
+    "alt": "Admin › Provisioning scrolled to Provisioned accounts, as Morgan Lee: six accounts the identity provider pushed, with their externalId: Sam Ortiz, Drew Park and Quinn Foster active in directory, Riley Chen not manageable as a team owner, the new hire Jamie Lane enrolling on first sign-in, and Alex Rivera waiting to be adopted; Directory-managed people below, with Unlink.",
+    "caption": "Review directory-synced accounts, adopt existing logins and audit standing across the directory."
+  },
+  "audit-stream-held-row": {
+    "title": "Audit sink held oversized row",
+    "category": "admin",
+    "alt": "The Sinks table on Admin › Audit stream, scrolled to the held sequence and actions. The required sink is active, retention waits for its cursor, and sequence 219 was sent to the receiver and won't be resent while held. Acknowledge oversized is available. Below, archive is an optional summary pull consumer.",
+    "caption": "Required full-profile sinks pause at rows exceeding 16 MiB, send the oversized notice once and wait for explicit admin acknowledgement."
   }
 }

@@ -14,15 +14,17 @@ import {
   Server,
   Shield,
 } from "@/components/icons";
-import { Screenshot, type SlotName } from "@/components/Screenshot";
+import { ScreenshotCarousel, type CarouselCategory, type CarouselSlide } from "@/components/ScreenshotCarousel";
 import { ButtonLink, CheckList, CodeBlock, Eyebrow, Note, SectionHeading, Strong, TextLink } from "@/components/ui";
+import screenshots from "@/lib/screenshots.json";
 import { docs, site } from "@/lib/site";
+import slots from "@/lib/slots.json";
 
 /*
- * Every claim here is checked against Open MCP Portal v0.15.3
- * (github.com/bitop-dev/open-mcp-portal at the v0.15.3 tag; the repository was
+ * Every claim here is checked against Open MCP Portal v0.16.0
+ * (github.com/bitop-dev/open-mcp-portal at the v0.16.0 tag; the repository was
  * called open-mcp-gateway until the rename): docs/releases/v0.3.3.md to
- * docs/releases/v0.15.3.md and CHANGELOG.md (the "New since v0.3.2" section),
+ * docs/releases/v0.16.0.md and CHANGELOG.md (the "New since v0.3.2" section),
  * docs/status.md and docs/roadmap.md (the status card), docs/threat-model.md,
  * docs/mcp-protocol.md, docs/mcp-tasks.md, docs/admin-overview.md,
  * docs/notifications.md, docs/automation-tokens.md, docs/cli.md,
@@ -706,7 +708,7 @@ function Features() {
 
 // What shipped between site.sinceVersion (v0.3.2) and site.version, one card
 // per user- or operator-facing feature, grouped by theme. Each names the
-// release it came in (docs/releases/v0.3.3.md to v0.15.3.md, CHANGELOG.md) and
+// release it came in (docs/releases/v0.3.3.md to v0.16.0.md, CHANGELOG.md) and
 // links its page on the docs site. Sources per card: docs/tool-classification.md,
 // docs/credential-scopes.md, docs/gateway-curation.md, docs/tool-approvals.md,
 // docs/access-requests.md, docs/registry.md "Governance", docs/upstream-protection.md,
@@ -904,6 +906,19 @@ const shippedThemes: { id: string; title: string; lead: string; items: Shipped[]
         href: docs("server-authors/tasks"),
         link: "Tasks",
       },
+      {
+        title: "Non-blocking refresh leases and opt-in pooling",
+        release: "v0.16.0",
+        body: (
+          <>
+            Provider token refreshes claim a short lease and release their PostgreSQL connection during outbound HTTP
+            calls, gateway <code>tools/call</code> query budgets drop 26–30%, and <code>UPSTREAM_CONNECTION_POOLING</code>{" "}
+            adds opt-in keep-alive reuse keyed by origin, TLS and network policy.
+          </>
+        ),
+        href: docs("operate/scaling"),
+        link: "Scaling",
+      },
     ],
   },
   {
@@ -1017,10 +1032,10 @@ function SinceRelease() {
       <div className="container-page">
         <SectionHeading id="new-title" eyebrow={`New since ${site.sinceVersion}`} title="Tool policy, protected servers and automation">
           <p>
-            Fourteen releases, from v0.3.3 to {site.version}, add owner-set tool classes, scoped credentials, approval of
-            sensitive calls and server governance, protection for your servers, and ways to run the portal from CI and
-            your directory. Existing tools start unclassified, existing credentials unrestricted, and nothing needs approval
-            until someone writes a rule.
+            Nineteen releases, from v0.3.3 to {site.version}, add owner-set tool classes, scoped credentials, approval of
+            sensitive calls and server governance, protection for your servers, definition scanning, audit streaming,
+            lower query budgets and ways to run the portal from CI and your directory. Existing tools start unclassified,
+            existing credentials unrestricted, and nothing needs approval until someone writes a rule.
           </p>
           <p>
             Upgrading from v0.3? Read the <TextLink href={releaseDocs("v0.4.0")}>v0.4.0 notes</TextLink> first: it has
@@ -1257,16 +1272,34 @@ function ServerAuthors() {
 
 /* ------------------------------------------------------- Screenshots */
 
-const gallery: SlotName[] = [
-  "my-gateways",
-  "catalog",
-  "gateway-capabilities",
-  "oauth-consent",
-  "connect-confirm",
-  "approval-review",
-  "server-governance",
-  "call-detail",
-];
+type SlotMeta = {
+  title: string;
+  category: CarouselCategory;
+  featured?: boolean;
+  file?: string;
+  alt: string;
+  caption: string;
+};
+type ShotMeta = { src: string; width: number; height: number; interim?: boolean };
+
+const allSlots = slots as Record<string, SlotMeta>;
+const availableShots = screenshots as Record<string, ShotMeta | undefined>;
+
+const carouselSlides: CarouselSlide[] = Object.entries(allSlots).map(([slot, meta]) => {
+  const shot = availableShots[slot];
+  return {
+    slot,
+    title: meta.title,
+    category: meta.category,
+    featured: meta.featured,
+    alt: meta.alt,
+    caption: meta.caption,
+    src: shot?.src,
+    width: shot?.width,
+    height: shot?.height,
+    expectedFile: meta.file ?? slot,
+  };
+});
 
 function Screenshots() {
   return (
@@ -1276,14 +1309,11 @@ function Screenshots() {
           <p>
             Everyone signed in sees the catalog, their gateways and the approvals they can decide. Teams manage their
             servers, gateways, service accounts, approval rules and usage. Platform admins review, grant and configure;
-            auditors see the same pages, read-only.
+            auditors see the same pages, read-only. Browse all {carouselSlides.length} screens from the Example Corp demo
+            instance below.
           </p>
         </SectionHeading>
-        <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {gallery.map((slot) => (
-            <Screenshot key={slot} slot={slot} />
-          ))}
-        </div>
+        <ScreenshotCarousel slides={carouselSlides} />
       </div>
     </section>
   );
@@ -1464,9 +1494,11 @@ function OpenSource() {
             </h3>
             <div className="mt-4 space-y-3 leading-relaxed text-brand-muted">
               <p>
-                {site.version} was published on November 21, 2026. The patch updates Go, makes the database pool
-                size configurable, and fixes provider credential handling, call-log retention, and oversized audit
-                delivery. It is pre-1.0 software, and a pilot with a real team is still open.
+                {site.version} was published on December 3, 2026. It delivers a four-wave hardening and optimization
+                pass: 26–30% fewer database statements on gateway tool calls, non-blocking provider refresh leases,
+                opt-in upstream HTTP connection pooling, audit-stream and retention fixes, OpenAPI{" "}
+                <code>audit.sink_*</code> events, web UI cleanup and zero Go cyclomatic-complexity exemptions. It is
+                pre-1.0 software, and a pilot with a real team is still open.
               </p>
               <p>
                 Proven on one real deployment (a Kubernetes cluster with OIDC sign-in and a CloudNativePG database with
