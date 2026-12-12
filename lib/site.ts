@@ -1,7 +1,7 @@
 const repoUrl = "https://github.com/bitop-dev/open-mcp-portal";
 // Links into the repository are pinned at the release tag, so they keep
 // showing the files of the version this page describes.
-const tree = `${repoUrl}/blob/v0.16.0`;
+const tree = `${repoUrl}/blob/v0.17.0`;
 const docsUrl = "https://docs.omp.bitop.dev";
 
 export const site = {
@@ -12,21 +12,21 @@ export const site = {
   url: "https://omp.bitop.dev",
   title: "Open MCP Portal: one governed place for your company's MCP servers",
   description:
-    "Open MCP Portal (OMP) is a self-hosted, open-source portal where teams register the MCP servers they build, publish them to a company catalog, and give people and agents governed access through curated gateways, with sign-in, tool scopes, approval of sensitive calls, signed identity, delegated credentials and audit.",
+    "Open MCP Portal (OMP) is a self-hosted, open-source portal for a company’s MCP servers. Publish approved tools to one catalog, build personal or shared gateways and connect AI clients and agents with sign-in, access controls and audit.",
   docsUrl,
   repoUrl,
-  version: "v0.16.0",
+  version: "v0.17.0",
   // The release day of `version` (the footer and the sitemap show it).
-  releaseDate: "2026-12-03" as string | null,
-  releaseNotesUrl: `${repoUrl}/releases/tag/v0.16.0`,
+  releaseDate: "2026-12-12" as string | null,
+  releaseNotesUrl: `${repoUrl}/releases/tag/v0.17.0`,
   // The release the "Since v0.3" section counts from (the one this page described before).
   sinceVersion: "v0.3.2",
   // The published, cosign-signed container image of `version`, by digest
-  // (the tag is v0.16.0). Verify with cosign v3.0 or newer, certificate
+  // (the tag is v0.17.0). Verify with cosign v3.0 or newer, certificate
   // identity `imageCertificateIdentity`, OIDC issuer `imageOidcIssuer`.
-  image: "ghcr.io/bitop-dev/open-mcp-portal@sha256:82533d3c47d5ecfbdcb5eba7f3a4f4b7475e38e213f628cecbbcac8afa9c16bc",
-  imageTag: "ghcr.io/bitop-dev/open-mcp-portal:v0.16.0",
-  imageCertificateIdentity: `${repoUrl}/.github/workflows/image.yml@refs/tags/v0.16.0`,
+  image: "ghcr.io/bitop-dev/open-mcp-portal@sha256:9ba009a4dfb4b86bad4c343cfc3b8d496c2e4766bce292d36981d9d38f9494a0",
+  imageTag: "ghcr.io/bitop-dev/open-mcp-portal:v0.17.0",
+  imageCertificateIdentity: `${repoUrl}/.github/workflows/image.yml@refs/tags/v0.17.0`,
   imageOidcIssuer: "https://token.actions.githubusercontent.com",
   releasesUrl: `${repoUrl}/releases`,
   licenseUrl: `${tree}/LICENSE`,
