@@ -3,14 +3,35 @@
     "title": "My gateways",
     "category": "workspace",
     "featured": true,
-    "alt": "My gateways in Open MCP Portal for Sam Ortiz: Company tools and Engineering tools (platform gateways) and Support (his team's gateway), why he has access (granted to his team, to his SSO group engineering, member of Support Tools), what each offers him, and Engineering tools marked \"Records what you send\", with Request gateway access and API keys at the top.",
+    "alt": "My gateways in Open MCP Portal for Sam Ortiz: Company tools and Engineering tools (platform gateways) and Support (his team's gateway), why he has access (granted to his team, to his SSO group engineering, member of Support Tools), what each offers him, and Engineering tools marked \"Records what you send\", with Personal gateways, Request gateway access and API keys at the top.",
     "caption": "Every gateway has one URL. Interactive clients sign in in the browser; scripts and clients that can't sign in use an API key."
+  },
+  "personal-gateway": {
+    "title": "Personal gateway",
+    "category": "workspace",
+    "featured": true,
+    "alt": "Sam Ortiz’s Incident research gateway with a ticket search tool, an incident summary prompt and a list of services from Status.",
+    "caption": "Choose the capabilities your client needs. Only you can connect to your personal gateway."
+  },
+  "catalog-access": {
+    "title": "Publishing & access",
+    "category": "governance",
+    "featured": true,
+    "alt": "The Mail server’s catalog settings in Admin. Managed gateways can use this confidential server, with personal gateways turned off.",
+    "caption": "Control who can find a server separately from which gateways can use it."
+  },
+  "personal-oversight": {
+    "title": "Personal gateway oversight",
+    "category": "admin",
+    "featured": true,
+    "alt": "Gateway oversight showing Incident research, its owner Sam Ortiz, its status and its three selected capabilities.",
+    "caption": "Administrators can inspect selections and suspend a gateway with an audited reason."
   },
   "catalog": {
     "title": "Company catalog",
     "category": "teams",
     "featured": true,
-    "alt": "Catalog: the published MCP servers of Example Corp's teams, such as Code search from Data Platform and Mail and Status from Support Tools, each with its team, description, the approved capabilities it offers and its health, Code search marked \"Sign-in per person\", and a search box for a server, team or approved capability.",
+    "alt": "Sam Ortiz’s Catalog with Create personal gateway, search and three published servers. Code search needs sign-in. Mail and Status belong to Support Tools.",
     "caption": "The catalog lists only published servers, and only the capabilities whose current definition was approved."
   },
   "gateway-capabilities": {
@@ -222,13 +243,13 @@
   "catalog-deprecated": {
     "title": "Deprecated server in catalog",
     "category": "governance",
-    "alt": "The catalog page of Shared mailbox, as Sam Ortiz: Healthy and Confidential, from Support Tools, with the banner \"Shared mailbox is deprecated\": still served until 11/22/2026, use Mail instead; its three tools below, each needing Google.",
+    "alt": "The catalog page of Shared mailbox, as Sam Ortiz: Healthy and Confidential, from Support Tools, with the banner \"Shared mailbox is deprecated\": still served until its sunset date, use Mail instead; its three tools below, each needing Google.",
     "caption": "Deprecated servers show a clear warning naming the replacement server and sunset date."
   },
   "server-deprecated": {
     "title": "Server deprecation banner",
     "category": "governance",
-    "alt": "Shared mailbox › Overview in Support Tools, as Priya Shah: Published, with the banner \"Shared mailbox is deprecated\": it is still served, stops being served on 11/22/2026, use Mail instead; then the counts and the Connection card (Protocol 2026-07-28 (modern), Healthy).",
+    "alt": "Shared mailbox › Overview in Support Tools, as Priya Shah: Published, with the banner \"Shared mailbox is deprecated\": it is still served, stops being served on the listed sunset date, use Mail instead; then the counts and the Connection card (Protocol 2026-07-28 (modern), Healthy).",
     "caption": "Lifecycle banner on a deprecated server's overview tracking its replacement and automatic sunset."
   },
   "server-transfer-incoming": {
@@ -252,7 +273,7 @@
   "catalog-server": {
     "title": "Catalog server detail",
     "category": "teams",
-    "alt": "The catalog page of the Status server, as Jordan Kim: Healthy, labelled Internal, from Support Tools since Sep 29, 2026, with 3 tools, a resource, a resource template and a prompt, the untrusted-text note, and its approved tools check_outage (\"Class: read\", \"Says read-only\"), create_ticket (\"Class: write\", \"Says destructive\") and search_tickets (\"Class: read\"), each with its definition folded.",
+    "alt": "Status in the catalog, with Create personal gateway and the approved tools check_outage, create_ticket and search_tickets.",
     "caption": "Any signed-in person inspects a published server's health, sensitivity label and approved capability definitions."
   },
   "add-server-detect": {
@@ -408,7 +429,7 @@
   "admin-servers-review": {
     "title": "Catalog review queue",
     "category": "admin",
-    "alt": "Admin › MCP servers, as Morgan Lee: \"2 servers waiting for review\" with Show them, the catalog, changes, team, auth provider and authentication filters, and every team's servers with team, host, health, catalog state and what they offer: Code search, Mail and Status Published (Status with \"1 change waiting\"), On-call Waiting for review.",
+    "alt": "Admin › MCP servers with Add MCP server, a notice that two servers are waiting for review, and filters for catalog state, changes, team, authentication and provider.",
     "caption": "Platform admins see servers waiting for review and published servers with changed capabilities held back."
   },
   "admin-server-review-dialog": {
@@ -516,7 +537,7 @@
   "audit-stream-held-row": {
     "title": "Audit sink held oversized row",
     "category": "admin",
-    "alt": "The Sinks table on Admin › Audit stream, scrolled to the held sequence and actions. The required sink is active, retention waits for its cursor, and sequence 219 was sent to the receiver and won't be resent while held. Acknowledge oversized is available. Below, archive is an optional summary pull consumer.",
+    "alt": "The Sinks table on Admin › Audit stream, scrolled to the held sequence and actions. The required sink is active, retention waits for its cursor, and the oversized row was sent to the receiver and won't be resent while held. Acknowledge oversized is available. Below, archive is an optional summary pull consumer.",
     "caption": "Required full-profile sinks pause at rows exceeding 16 MiB, send the oversized notice once and wait for explicit admin acknowledgement."
   }
 }

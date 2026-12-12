@@ -21,10 +21,10 @@ import { docs, site } from "@/lib/site";
 import slots from "@/lib/slots.json";
 
 /*
- * Every claim here is checked against Open MCP Portal v0.16.0
- * (github.com/bitop-dev/open-mcp-portal at the v0.16.0 tag; the repository was
+ * Every claim here is checked against Open MCP Portal v0.17.0
+ * (github.com/bitop-dev/open-mcp-portal at the v0.17.0 tag; the repository was
  * called open-mcp-gateway until the rename): docs/releases/v0.3.3.md to
- * docs/releases/v0.16.0.md and CHANGELOG.md (the "New since v0.3.2" section),
+ * docs/releases/v0.17.0.md and CHANGELOG.md (the "New since v0.3.2" section),
  * docs/status.md and docs/roadmap.md (the status card), docs/threat-model.md,
  * docs/mcp-protocol.md, docs/mcp-tasks.md, docs/admin-overview.md,
  * docs/notifications.md, docs/automation-tokens.md, docs/cli.md,
@@ -92,10 +92,9 @@ function Hero() {
             One governed place for your company&apos;s MCP servers
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-muted">
-            Open MCP Portal ({site.shortName}) is where your teams register the MCP servers they build, publish them to
-            a reviewed company catalog, and combine their tools into gateways. People and agents connect to a gateway
-            with one URL, under your own sign-in, and see only what they may use. Sensitive calls can wait for a
-            person&apos;s approval.
+            Open MCP Portal ({site.shortName}) brings your company&apos;s MCP servers into one catalog.
+            Choose approved tools for a personal gateway or use a shared gateway from your team.
+            Connect your AI client or agent with one URL. The portal checks access on every call.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={site.docsUrl}>
@@ -194,7 +193,7 @@ function FlowArrow() {
 // SPEC §6 and docs/phase3-gateways.md "As built": the checks on every call.
 const portalSteps: { title: string; body: string }[] = [
   { title: "Sign in", body: "An OAuth access token bound to this gateway, a personal API key or a service account key, each optionally limited to a tool scope." },
-  { title: "Allow", body: "Access to the gateway, the tool selected in it and within the credential's scope, the minimum role, the server enabled, under the gateway's sensitivity ceiling and not retired (from the catalog, published and approved), the rate limits. A rule can hold the exact call for a person's approval." },
+  { title: "Allow", body: "Access to the gateway and the server’s catalog policy, the tool selected in it and within the credential's scope, the minimum role, the server enabled, under the gateway's sensitivity ceiling and not retired (from the catalog, published and approved), the rate limits. A rule can hold the exact call for a person's approval." },
   { title: "Vouch", body: "A short-lived signed identity token, and the person's own token, or a team's shared connection for a service account, where a tool needs one." },
   { title: "Forward", body: "To the server over Streamable HTTP, through an address guard and your internal-network allowlist, within the server's quota and concurrency cap; reads can retry, and calls can move to an additional endpoint." },
   { title: "Record", body: "Who called what, the outcome and the latency. Arguments and results only where a team opted in." },
@@ -207,7 +206,7 @@ function HowItWorks() {
         <SectionHeading id="how-title" eyebrow="How it works" title="Clients in front, your MCP servers behind, rules in between">
           <p>
             Teams register servers, the portal reads what they offer, and the teams classify each tool as read, write
-            or destructive. Admins publish them to the catalog. Gateways pick the tools a group of people needs, and
+            or destructive. Admins publish them to the catalog. People and teams choose tools for their gateways, and
             every call through a gateway takes the same path.
           </p>
         </SectionHeading>
@@ -333,9 +332,8 @@ function Features() {
       <div className="container-page">
         <SectionHeading id="features-title" eyebrow="Features" title="From a team's server to a governed tool call">
           <p>
-            {site.shortName} is one installation for one company. Teams own their servers and gateways and answer for
-            them; platform admins set the rules, review what is published and see everything; platform auditors see the
-            same, read-only.
+            Teams register servers. Platform admins review what gets published and decide who can use it.
+            You can build your own gateway from approved tools without joining a team.
           </p>
         </SectionHeading>
 
@@ -387,11 +385,15 @@ function Features() {
             title="Published after review, not before"
             lead={
               <p>
-                The catalog lists the servers the whole company may build on, with only their approved capabilities.
-                Any signed-in person can browse it.
+                Search for approved tools, prompts and resources across teams. Administrators decide which servers
+                appear in the catalog and which gateways can use them.
               </p>
             }
             bullets={[
+              <>
+                <Strong>Catalog access</Strong> can be limited to specific people, teams or SSO groups. Hiding a listing
+                keeps existing access intact. Changing permissions affects the next call.
+              </>,
               <>
                 <Strong>A publishing policy:</Strong> approval required (the default) or self-publish, with an override
                 per team, so a trusted team can publish on its own.
@@ -427,14 +429,17 @@ function Features() {
             wide
             lead={
               <p>
-                A gateway is a selection of tools, prompts and resources from one or more servers, served at{" "}
-                <code>https://{site.exampleHost}/mcp/&lt;gateway&gt;</code>. Build as many as you need: one for support,
-                one for an on-call team, one for a release pipeline.
+                Combine capabilities from several servers into one endpoint. For example, give your research
+                assistant ticket search and service status without giving it the ability to open tickets.
               </p>
             }
             bullets={[
               <>
-                <Strong>Team gateways</Strong> are curated by a team&apos;s owners and admins from their own servers and
+                <Strong>Personal gateways</Strong> are yours alone. Connect with your own OAuth sign-in or personal
+                API key. <TextLink href={docs("use/personal-gateways")}>Build a personal gateway</TextLink>.
+              </>,
+              <>
+                <Strong>Team gateways</Strong> are curated by a team&apos;s owners and admins from their servers and
                 the catalog, for the team&apos;s members.
               </>,
               <>
@@ -459,8 +464,8 @@ function Features() {
                 or unpublishing a server takes effect at the next request.
               </>,
               <>
-                <Strong>Settings per gateway:</Strong> a rate limit per minute, a sensitivity ceiling, and a switch to
-                record call contents.
+                <Strong>Sensitivity ceilings</Strong> limit which servers a gateway can use. Personal gateways
+                inherit platform rate limits and cannot enable gateway payload recording.
               </>,
               <>
                 <Strong>Approval rules</Strong> on a gateway or a server hold sensitive calls until a person approves
@@ -708,7 +713,7 @@ function Features() {
 
 // What shipped between site.sinceVersion (v0.3.2) and site.version, one card
 // per user- or operator-facing feature, grouped by theme. Each names the
-// release it came in (docs/releases/v0.3.3.md to v0.16.0.md, CHANGELOG.md) and
+// release it came in (docs/releases/v0.3.3.md to v0.17.0.md, CHANGELOG.md) and
 // links its page on the docs site. Sources per card: docs/tool-classification.md,
 // docs/credential-scopes.md, docs/gateway-curation.md, docs/tool-approvals.md,
 // docs/access-requests.md, docs/registry.md "Governance", docs/upstream-protection.md,
@@ -726,6 +731,20 @@ const shippedThemes: { id: string; title: string; lead: string; items: Shipped[]
     title: "Governance",
     lead: "Decide what each credential may call, what needs a person's approval, who may ask for access and who answers for each server.",
     items: [
+      {
+        title: "Personal gateways",
+        release: "v0.17.0",
+        body: "Pick approved capabilities from the company catalog and connect your own AI clients. Only you can use the endpoint. Server approval rules still apply.",
+        href: docs("use/personal-gateways"),
+        link: "Create a personal gateway",
+      },
+      {
+        title: "Catalog audiences and oversight",
+        release: "v0.17.0",
+        body: "Choose which people, teams and groups can use a server. Set a quota and sensitivity ceiling for personal gateways, inspect selections or suspend an endpoint with an audited reason.",
+        href: docs("administer/catalog-access"),
+        link: "Manage catalog access",
+      },
       {
         title: "Owner-set tool classes",
         release: "v0.3.3",
@@ -1032,10 +1051,9 @@ function SinceRelease() {
       <div className="container-page">
         <SectionHeading id="new-title" eyebrow={`New since ${site.sinceVersion}`} title="Tool policy, protected servers and automation">
           <p>
-            Nineteen releases, from v0.3.3 to {site.version}, add owner-set tool classes, scoped credentials, approval of
-            sensitive calls and server governance, protection for your servers, definition scanning, audit streaming,
-            lower query budgets and ways to run the portal from CI and your directory. Existing tools start unclassified,
-            existing credentials unrestricted, and nothing needs approval until someone writes a rule.
+            {site.version} adds personal gateways and catalog access policies. Before upgrading, review
+            team gateways that use published confidential or restricted servers. They now need explicit approval.{" "}
+            <TextLink href={docs("operate/migrations-and-upgrades#upgrading-from-v0160")}>Plan the upgrade</TextLink>.
           </p>
           <p>
             Upgrading from v0.3? Read the <TextLink href={releaseDocs("v0.4.0")}>v0.4.0 notes</TextLink> first: it has
@@ -1101,9 +1119,8 @@ function Connect() {
       <div className="container-page">
         <SectionHeading id="connect-title" eyebrow="Connect your AI client" title="Add the URL; sign in in the browser">
           <p>
-            Every gateway has one MCP endpoint, <code>https://{site.exampleHost}/mcp/&lt;gateway&gt;</code>. My
-            gateways lists the ones you can use, with these snippets filled in. There is no key to copy: the first time
-            the client connects, it opens your browser and you sign in with your company account.
+            Open My gateways and copy the complete URL from Connect. Personal URLs include a namespace
+            and owner ID. With OAuth, your client opens the browser for company sign-in.
           </p>
         </SectionHeading>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -1494,11 +1511,8 @@ function OpenSource() {
             </h3>
             <div className="mt-4 space-y-3 leading-relaxed text-brand-muted">
               <p>
-                {site.version} was published on December 3, 2026. It delivers a four-wave hardening and optimization
-                pass: 26–30% fewer database statements on gateway tool calls, non-blocking provider refresh leases,
-                opt-in upstream HTTP connection pooling, audit-stream and retention fixes, OpenAPI{" "}
-                <code>audit.sink_*</code> events, web UI cleanup and zero Go cyclomatic-complexity exemptions. It is
-                pre-1.0 software, and a pilot with a real team is still open.
+                {site.version} was published on December 12, 2026. It adds personal gateways, catalog audiences
+                and controls for administrators. The project is still pre-1.0 and looking for pilot teams.
               </p>
               <p>
                 Proven on one real deployment (a Kubernetes cluster with OIDC sign-in and a CloudNativePG database with
